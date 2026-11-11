@@ -66,9 +66,9 @@ bases-datos-avanzadas/
 
 ## Authors
 
-| Name | DNI |
-|------|-----|
-| Daniel Del Nogal Buchanan | — |
+| Name |
+|------|
+| Daniel Del Nogal Buchanan |
 
 ---
 
