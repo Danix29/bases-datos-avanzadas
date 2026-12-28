@@ -41,7 +41,7 @@ Advanced PostgreSQL internals: physical storage, indexing structures, partitioni
 
 | # | Name | Description | Stack |
 |---|------|-------------|-------|
-| PL1 | [almacenamiento](./pl1-almacenamiento/) | 27-question deep-dive into PostgreSQL physical storage: heap layout, block fill, VACUUM/ANALYZE, hash & B-Tree indexes, partitioning and I/O monitoring — 30 M row `estudiantes` dataset | PostgreSQL · Python · SQL |
+| PL1 | [almacenamiento](./pl1-almacenamiento/) | 27-question deep-dive into PostgreSQL physical storage: heap layout, block fill, VACUUM/ANALYZE, hash & B-Tree indexes, partitioning and I/O monitoring — 30 M row `estudiantes` dataset (`PL1Final.sql`) | PostgreSQL · Python · SQL |
 | PL2 | [carga-masiva](./pl2-carga-masiva/) | Bulk-load of 6-table MUSICOS database (1 M músicos, 24 M entradas, 12 M canciones); EXPLAIN-driven query optimisation, mass DELETE with FK cascade, multi-column index tuning | PostgreSQL · Python · SQL |
 
 ---
@@ -52,7 +52,8 @@ Advanced PostgreSQL internals: physical storage, indexing structures, partitioni
 bases-datos-avanzadas/
 ├── pl1-almacenamiento/
 │   ├── Int_Datos.py          # Generates 30 M-row estudiantes CSV
-│   └── Consulta1.sql         # DDL + COPY + ANALYZE for estudiantes
+│   ├── Consulta1.sql         # DDL + COPY + ANALYZE for estudiantes
+│   └── PL1Final.sql          # Full PL1 SQL script (storage, indexes, partitioning, pg_statio)
 └── pl2-carga-masiva/
     └── CSVMusicos.py         # Generates all 7 MUSICOS CSVs
                               #   grupos (200K), musicos (1M), conciertos (100K),
