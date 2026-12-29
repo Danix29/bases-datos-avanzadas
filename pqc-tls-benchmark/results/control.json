@@ -1,0 +1,97 @@
+{
+  "environment": {
+    "date": "2026-12-29",
+    "postgresql": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "client_openssl": "OpenSSL 3.5.10 1 Dec 2026",
+    "psycopg": "3.2.6",
+    "libpq": 190000,
+    "cpus": 28,
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  },
+  "parameters": {
+    "rounds": 80,
+    "short_iterations": 50,
+    "pooled_iterations": 500,
+    "control": true
+  },
+  "arms": [
+    "X25519",
+    "X25519"
+  ],
+  "summary": {
+    "short": {
+      "latency_p50_ms": {
+        "baseline": 9.7299735,
+        "candidate": 9.7097825,
+        "delta": -0.14200375000000065,
+        "low": -0.39818545625000024,
+        "high": 0.10127600000000037,
+        "percent": -1.4594464208972475
+      },
+      "latency_p95_ms": {
+        "baseline": 11.20692765,
+        "candidate": 11.289167649999998,
+        "delta": -0.11759129999999907,
+        "low": -0.6014601500000003,
+        "high": 0.28223275000000037,
+        "percent": -1.0492733037319024
+      },
+      "client_cpu_ms": {
+        "baseline": 6.0763951800000005,
+        "candidate": 6.09896404,
+        "delta": -0.09401469000000029,
+        "low": -0.2302596200000009,
+        "high": 0.0867026399999995,
+        "percent": -1.547211582114386
+      },
+      "server_cpu_ms": {
+        "baseline": 6.75535,
+        "candidate": 6.70904,
+        "delta": 0.2932299999999999,
+        "low": -0.5340199999999999,
+        "high": 0.7267399999999995,
+        "percent": 4.340707735350498
+      }
+    },
+    "pooled": {
+      "latency_p50_ms": {
+        "baseline": 0.23626525,
+        "candidate": 0.24410474999999998,
+        "delta": -0.010460499999999984,
+        "low": -0.01769900000000002,
+        "high": 0.0002615000000000256,
+        "percent": -4.427439075361266
+      },
+      "latency_p95_ms": {
+        "baseline": 0.3904115,
+        "candidate": 0.39100145000000003,
+        "delta": -0.0006872249999999858,
+        "low": -0.030055100000000057,
+        "high": 0.014777500000000054,
+        "percent": -0.17602580866598083
+      },
+      "client_cpu_ms": {
+        "baseline": 0.17107323400000002,
+        "candidate": 0.173828069,
+        "delta": -0.0024134080000000058,
+        "low": -0.011589136,
+        "high": 0.005463464000000001,
+        "percent": -1.4107455290171258
+      },
+      "server_cpu_ms": {
+        "baseline": 0.08676500000000001,
+        "candidate": 0.084538,
+        "delta": 0.001327999999999982,
+        "low": -0.003839999999999996,
+        "high": 0.009737999999999997,
+        "percent": 1.5305710828098678
+      }
+    },
+    "handshake_bytes": {
+      "X25519": {
+        "client_hello_bytes": 249,
+        "server_hello_bytes": 122
+      }
+    }
+  }
+}

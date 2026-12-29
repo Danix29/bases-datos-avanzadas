@@ -1,0 +1,41 @@
+# Local, throwaway benchmark stack: no published ports, self-signed certificate.
+services:
+  db:
+    image: postgres:18.7-trixie   # ssl_groups requires PostgreSQL 18; ships OpenSSL 3.5
+    environment:
+      POSTGRES_PASSWORD: bench-only-password
+    entrypoint:
+      - bash
+      - -ec
+      - |
+        if [ ! -f /certs/server.key ]; then
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 365 \
+            -subj /CN=db -addext subjectAltName=DNS:db \
+            -keyout /certs/server.key -out /certs/server.crt
+          chown postgres:postgres /certs/server.key /certs/server.crt
+          chmod 600 /certs/server.key
+        fi
+        exec docker-entrypoint.sh postgres -c ssl=on \
+          -c ssl_cert_file=/certs/server.crt -c ssl_key_file=/certs/server.key \
+          -c ssl_min_protocol_version=TLSv1.3
+    volumes:
+      - certs:/certs
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 1s
+      retries: 60
+
+  bench:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: bench-only-password
+    volumes:
+      - certs:/certs:ro
+      - .:/work
+    command: ["python3", "benchmark.py"]
+
+volumes:
+  certs:
