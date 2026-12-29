@@ -7,6 +7,7 @@
 ![SQL](https://img.shields.io/badge/SQL-1D9E75?style=for-the-badge)
 ![UAH](https://img.shields.io/badge/UAH-GII-085041?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Completed-5DCAA5?style=for-the-badge)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -43,6 +44,19 @@ Advanced PostgreSQL internals: physical storage, indexing structures, partitioni
 |---|------|-------------|-------|
 | PL1 | [almacenamiento](./pl1-almacenamiento/) | 27-question deep-dive into PostgreSQL physical storage: heap layout, block fill, VACUUM/ANALYZE, hash & B-Tree indexes, partitioning and I/O monitoring — 30 M row `estudiantes` dataset (`PL1Final.sql`) | PostgreSQL · Python · SQL |
 | PL2 | [carga-masiva](./pl2-carga-masiva/) | Bulk-load of 6-table MUSICOS database (1 M músicos, 24 M entradas, 12 M canciones); EXPLAIN-driven query optimisation, mass DELETE with FK cascade, multi-column index tuning | PostgreSQL · Python · SQL |
+
+---
+
+
+## Physical storage analysis pipeline
+
+```mermaid
+flowchart LR
+    GEN["Python CSV Generator<br/>(30M rows)"] --> COPY["Bulk COPY Load<br/>(PL1Final.sql)"]
+    COPY --> HEAP["Heap Pages &<br/>Block Factor"]
+    HEAP --> IDX["B-Tree vs Hash Indexes<br/>+ Partitioning"]
+    IDX --> MON["VACUUM / ANALYZE<br/>pg_statio & EXPLAIN ANALYZE"]
+```
 
 ---
 
